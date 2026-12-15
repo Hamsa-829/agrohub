@@ -1,0 +1,28 @@
+AGROHUB — IMPLEMENTATION STATUS
+
+Implemented in this update
+- Farmer dashboard overview uses dynamic database counts and removes the duplicate Manage Crop Listing dashboard button. Crop Listing remains available.
+- Crop category options expanded to the ten categories supplied in Phase 2.
+- Farmer crop form supports user-uploaded JPG/JPEG/PNG/WEBP photos; uploaded images are rendered on listing cards.
+- Buyer and Mandi Trader retain separate account roles and separate overview labels. Mandi Trader marketplace results prioritize farmer listings and direct farmer booking.
+- Mandi Trader navigation contains Dashboard, My Bookings, Marketplace, Smart Local Matching, Market Prices, Weather, Notifications and Profile. Advanced Local Booking is reached from the Smart Local Matching workspace.
+- Smart Local Matching uses the registered/selected locality and excludes results when no locality is supplied.
+- Advanced Local Booking provides wider location, category, quantity, price and delivery-option filters.
+- Unified booking status labels are Booking Pending, Booking Accepted, Order Preparation, Packed, Ready for Delivery, In Transit, Delivered and Completed. Legacy labels are normalized without deleting bookings.
+- Additive booking status history, private booking conversation and delivery arrangement records are included.
+- Buyer can confirm completion after delivery; the system does not auto-complete an order.
+- Notifications are displayed from the database, remain in history after being read, and can be opened individually.
+- Agro Waste Exchange is promoted to a full-width landing-page section; the existing independent two-way waste account/listing/request module is retained.
+
+Not fully implemented / awaiting supplied data or further requirements
+- Phase 4 prompt in this conversation was incomplete (only the beginning of Part A was supplied).
+- Six-month historical market price dataset was not supplied in the current files; only an empty CSV header template is included.
+- Delivery partner contact assignment is included, but a separate authenticated delivery-partner login/workspace is not included.
+- Crop locations are stored as one free-text field. State/district/village filtering is text matching, not structured geographic matching; calculated distance is not implemented.
+- No online payment gateway is integrated for Waste Exchange.
+
+Verification
+- Python compilation: passed for app.py and models.py.
+- Jinja parsing: passed for all HTML templates.
+- Template url_for endpoint scan: no unresolved endpoint names detected.
+- Live Flask/database/browser tests: not run because Flask dependencies are unavailable in the preparation runtime.

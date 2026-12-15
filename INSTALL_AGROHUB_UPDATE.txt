@@ -1,0 +1,48 @@
+AGROHUB + AGROWASTE — INTEGRATED UPDATE PACKAGE
+
+This is a replacement-file package built from the preserved AgroHub project bundle and the Stage 2 dashboard redesign. It is NOT a new project and it does not contain or replace your SQLite database.
+
+IMPORTANT BEFORE INSTALLING
+1. Stop Flask with Ctrl+C.
+2. Make a copy of your entire existing AgroHub folder, especially instance/agrohub.db (or the database file configured in your app).
+3. Extract this ZIP into a temporary folder.
+4. Copy the included files/folders into your existing AgroHub project and allow replacement of matching files.
+5. Do not delete your existing instance folder, database, uploads, .env, virtual environment, or Git folder.
+6. Do not run the old migrate_database_fixed.py script again.
+
+FILES INCLUDED
+- app.py
+- models.py
+- templates/page.html
+- templates/waste_marketplace.html
+- templates/waste_management.html
+- templates/waste_orders.html
+- templates/waste_cart.html
+- templates/waste_checkout.html
+- templates/waste_edit.html
+- static/css/style.css
+- static/css/waste.css
+- requirements.txt and reference README files
+
+INSTALLATION
+1. Back up the current app.py, models.py, templates folder and static/css folder.
+2. Copy the included app.py and models.py to the project root, replacing the old files.
+3. Copy the included templates folder into your project, merging it with the existing templates folder.
+4. Copy the included static folder into your project, merging it with the existing static folder.
+5. Keep your existing database and environment settings. The app's db.create_all() creates missing tables but does not migrate existing columns.
+6. Activate the same virtual environment you already use.
+7. In the PyCharm terminal, run: python app.py
+8. Open http://127.0.0.1:5000 and test login, all three main roles, crop listings/bookings, Price Intelligence, Smart Marketplace, AgroWaste browse/cart/checkout/orders and Wet Waste Exchange.
+
+WHAT THIS PACKAGE INCLUDES
+- Preserved Flask/SQLAlchemy application and existing crop marketplace, booking, notifications, profile, weather and price-intelligence routes.
+- Role-aware dashboard and Smart Marketplace navigation redesign from Stage 2.
+- Existing AgroWaste listing, request, cart, checkout and order workflows from the preserved Phase 1 package.
+- Added owner-checked edit and mark-unavailable routes for AgroWaste listings, plus the matching edit template.
+- Listing edit validation prevents reducing stock below active accepted/ready-for-collection legacy requests.
+- Wet Waste Exchange remains a separate feature backed by the existing WasteListing table.
+
+IMPORTANT LIMITATIONS — NOT CLAIMED AS COMPLETE
+This is an integrated baseline, not a claim that every item in the full product prompt is finished. The following still need separate implementation and live testing: uploaded multi-photo storage and image management; separate public AgroWaste registration/login journey; complete community account permissions; transaction-safe order inventory reservations and per-item status history; customer cancellation/refund/release logic; collection-date negotiation and privacy-controlled location sharing; reward coin ledger and duplicate-reward prevention; automated email delivery for password reset; admin verification/CAPTCHA; and complete responsive browser testing.
+
+The current cart/checkout/order flow uses the existing session cart and order models. Test with non-production data first. Never delete your original database or backups while validating this package.

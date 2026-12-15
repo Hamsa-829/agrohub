@@ -1,0 +1,38 @@
+AGROHUB + AGROWASTE INTEGRATED BUILD
+====================================
+
+This package contains the preserved Flask AgroHub application plus the integrated AgroWaste marketplace update.
+
+INSTALL
+1. Stop the running Flask server.
+2. Make a full copy of your current AgroHub project folder.
+3. Extract this ZIP into a separate temporary folder first.
+4. Copy the extracted project contents into your existing AgroHub project and replace matching application files.
+5. KEEP your existing instance/ folder, SQLite database, .env file, virtual environment, and user-uploaded files. Do not delete them.
+6. Activate the same virtual environment you already use.
+7. Install dependencies:
+      python -m pip install -r requirements.txt
+8. Run:
+      python app.py
+
+DATABASE SAFETY
+- The application uses SQLAlchemy db.create_all() for new tables. It does not delete existing tables or records.
+- New additive tables include waste listing photos, listing availability, waste order history, and reward transactions.
+- Back up agrohub.db / instance/agrohub.db before first launch.
+- Do not run the old migration script again.
+
+AGROWASTE INCLUDED
+- Existing AgroHub roles (farmer, buyer, mandi trader) and community registration role.
+- Waste marketplace browse/search/category filtering.
+- Listing creation, multiple JPG/PNG/WEBP photo uploads, URL photos, availability date.
+- Own listing management, edit and mark unavailable with ownership checks.
+- Cart, checkout, inventory reservation and customer/supplier order centre.
+- Pending-order cancellation and inventory return.
+- Order status history and basic verified-completion Reward Coin transactions.
+- Separate legacy Wet Waste Exchange remains available at /waste-management.
+
+IMPORTANT IMPLEMENTATION NOTES
+- Public community accounts use the existing community role through /register and /login; the marketplace listing and ordering pages remain part of the same Flask application.
+- Reward Coins currently award 10 points to customer and supplier when an order item is marked Completed. A configurable redemption catalogue and redemption checkout are not included in this build.
+- Payment processing and courier dispatch are not integrated. Orders are collection/coordination requests; the parties must confirm arrangements.
+- The project was syntax-checked and its Jinja templates were parsed. Runtime route/database testing could not be completed in this build environment because the Flask dependencies are not installed here. Run locally after installing requirements and test with a backup database first.

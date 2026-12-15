@@ -1,0 +1,17 @@
+<section class="content-card agro-market-panel">
+  <div class="card-heading"><div><span class="eyebrow">KARNATAKA MARKET SNAPSHOT</span><h2>Market price insights</h2><p>Vegetables, fruits, coconut and tender coconut across sample Karnataka market locations.</p></div><span class="source-tag">DEMO DATA · NOT LIVE</span></div>
+  <div class="market-demo-note">These prices are illustrative sample values created for the project demonstration. They are not verified daily mandi quotations or an official government feed. Forecast rows are estimates for demonstration only.</div>
+  <form method="GET" class="filter-bar price-filter market-demo-filter">
+    <div class="field"><label>Time period</label><select name="{{ 'market_period' if request.endpoint == 'dashboard' else 'period' }}">
+      {% for value,label in [('today','Today'),('yesterday','Yesterday'),('week','Past 7 days'),('month','Past 30 days'),('three_months','Past 3 months'),('six_months','Past 6 months'),('next_week','Next 7 days (forecast)')] %}<option value="{{ value }}" {% if (market_period|default(period|default('today'))) == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+    <div class="field"><label>Vegetable / fruit</label><input name="{{ 'market_search' if request.endpoint == 'dashboard' else 'search' }}" value="{{ market_search|default(search|default('')) }}" placeholder="e.g. Tomato, Mango, Coconut"></div>
+    <div class="field"><label>District</label><input name="{{ 'market_district' if request.endpoint == 'dashboard' else 'district' }}" value="{{ market_district|default(district|default('')) }}" placeholder="e.g. Mysuru"></div>
+    <button class="button button-primary" type="submit">Show prices</button>
+    <a class="button button-light" href="{{ url_for('dashboard') if request.endpoint == 'dashboard' else url_for('market_price_insights') }}">Reset</a>
+  </form>
+  {% set rows = dashboard_market_rows if request.endpoint == 'dashboard' else sample_market_prices %}
+  {% if rows %}<div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>District</th><th>Market</th><th>Produce</th><th>Category</th><th>Min ₹/qtl</th><th>Max ₹/qtl</th><th>Modal ₹/qtl</th><th>Data type</th></tr></thead><tbody>
+    {% for row in rows %}<tr><td>{{ row.date }}</td><td>{{ row.district }}</td><td>{{ row.market }}</td><td><strong>{{ row.commodity }}</strong></td><td>{{ row.category }}</td><td>{{ row.min_price_rs_per_quintal }}</td><td>{{ row.max_price_rs_per_quintal }}</td><td><strong>{{ row.modal_price_rs_per_quintal }}</strong></td><td>{{ row.data_type }}</td></tr>{% endfor %}
+  </tbody></table></div><p class="market-result-count">Showing {{ rows|length }} matching sample records (maximum 500 per view).</p>{% else %}<div class="empty-state compact"><p>No sample prices match this selection. Try another period or clear the filters.</p></div>{% endif %}
+</section>

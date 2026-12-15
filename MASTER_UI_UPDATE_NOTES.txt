@@ -1,0 +1,30 @@
+AGROHUB MASTER UI UPDATE — 14 DECEMBER 2026
+
+CHANGED FILES
+1. app.py
+   - Login identifies existing users by email + password, so Buyer and Community accounts continue to work even though those role choices are no longer shown on the main login form.
+   - Ambiguous same-email/same-password role matches are rejected with a clear message.
+
+2. templates/page.html
+   - One Platform & Features navigation link points to the combined feature section.
+   - Farmer and Buyer dashboard quick-action card rows above the overview sections are removed.
+   - Existing Crop Listing, Booking Requests, Marketplace, Smart Match, My Bookings and other page routes remain.
+   - Buyer and Mandi Trader no longer see Weather as a sidebar shortcut; Marketplace and My Bookings remain.
+   - Main registration and sign-in role selectors show Farmer and Mandi Trader only. Forgot Password still offers legacy roles for account recovery.
+
+3. static/css/style.css
+   - Agro Waste Exchange is a full-width, visually prominent feature panel.
+   - Login and Create Account receive a more polished responsive layout, stronger form alignment, spacing, focus states and agricultural imagery.
+
+DATABASE
+No schema changes or database deletion are included in this update. Back up the existing database before installing.
+
+INSTALL
+Replace only the three changed files in your existing project:
+- app.py
+- templates/page.html
+- static/css/style.css
+Keep your existing instance/database files, CSV data, environment, uploads and other project files.
+
+CHECKS
+Python syntax and Jinja template parsing passed. Live Flask/browser tests could not be run here because Flask is not installed in the preparation environment.

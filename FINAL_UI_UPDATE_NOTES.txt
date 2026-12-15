@@ -1,0 +1,17 @@
+AGROHUB FINAL INTEGRATED UPDATE NOTES
+
+- Farmer, Buyer and Mandi Trader remain separate roles.
+- Mandi Trader sourcing is focused on direct farmer listings and bulk farmer bookings.
+- Buyer and Mandi Trader dashboards use compact database-driven booking statistics.
+- Smart Local Matching and Advanced Local Booking have separate purposes and filter flows.
+- Crop listing categories were expanded and farmer-uploaded crop photos now render on cards.
+- Booking stages use the shared delivery-oriented sequence. Legacy status values are migrated without deleting booking rows.
+- Booking status history, private booking messages and delivery arrangement records use additive tables.
+- Notifications remain visible after being read and can be opened individually.
+- Agro Waste Exchange remains a separate account-based two-way marketplace and is promoted to a full-width landing-page feature.
+
+Data still required: the six-month market-price dataset. No sample prices were fabricated.
+
+Known limits: location remains a free-text field; structured state/district/village geocoding and distance calculation are not implemented. Delivery partner contact assignment is supported, but a separate authenticated delivery-partner workspace is not included. Phase 4's message in the current prompt sequence was incomplete, so only the supplied and previously recorded waste requirements are covered.
+
+Verification: Python compilation and Jinja parsing passed. Live Flask/browser/database regression testing was not performed in this build environment because Flask dependencies were unavailable.

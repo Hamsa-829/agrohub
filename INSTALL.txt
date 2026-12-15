@@ -1,0 +1,10 @@
+AGROHUB UPDATE FILES
+
+1. Replace your project's app.py with this bundle's app.py.
+2. Replace your project's models.py with this bundle's models.py.
+3. Replace templates/page.html with this bundle's templates/page.html.
+4. Open your existing static/css/style.css and APPEND the contents of static/css/style_additions.css to its end.
+   Do not delete your existing style.css; it contains the base styling for the rest of your pages.
+5. Run the Flask app and test My Listings, filters, Add New Crop, View, Edit and Delete.
+
+The page template keeps the existing application sections and adds the My Listings filters and notification bell/header updates. The backend My Listings route supplies search, category, status, categories and statuses.
