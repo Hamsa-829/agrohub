@@ -30,14 +30,28 @@ from models import (db, User, CropListing, Booking, Notification, WasteListing, 
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.environ.get(
-    "SECRET_KEY", "change-this-development-secret"
-)
+# A single deployed AgroHub instance should use one shared database URL.
+# Local development continues to use SQLite when DATABASE_URL is not set.
+secret_key = os.environ.get("SECRET_KEY")
+if not secret_key:
+    # Keep local development convenient, but require a real key in production.
+    if os.environ.get("FLASK_ENV", "").lower() == "production":
+        raise RuntimeError("Set SECRET_KEY in the production environment.")
+    secret_key = "agrohub-local-development-only-change-before-deployment"
+app.config["SECRET_KEY"] = secret_key
 
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-    "DATABASE_URL", "sqlite:///agrohub.db"
-)
+raw_database_url = os.environ.get("DATABASE_URL", "sqlite:///agrohub.db").strip()
+# Some hosting providers still supply the legacy postgres:// scheme.
+if raw_database_url.startswith("postgres://"):
+    raw_database_url = "postgresql://" + raw_database_url[len("postgres://"):]
+app.config["SQLALCHEMY_DATABASE_URI"] = raw_database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
+
+# Secure cookies are enabled automatically on HTTPS deployments.
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 app.config["WASTE_UPLOAD_FOLDER"] = os.path.join(app.root_path, "static", "uploads", "waste")
 ALLOWED_IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}

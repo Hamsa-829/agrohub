@@ -66,3 +66,4 @@ VERIFICATION
 FINAL MARKET INSIGHTS UPDATE
 ----------------------------
 The project now includes sample_karnataka_market_prices.csv and a shared Market Price Insights panel on the public home page, all role dashboards, and the Market Prices page. The included records cover 24 sample produce types across all 31 Karnataka districts and are generated illustrative demo data (not official/live mandi prices). Past six months and shorter periods are available, along with a clearly labelled next-seven-day demo forecast. Replace the CSV with verified data from an authorized source before presenting the values as actual market quotations.
+\n\nCROSS-DEVICE DATABASE CONFIGURATION\nSee CROSS_DEVICE_DATABASE_SETUP.txt for local PowerShell commands, hosted PostgreSQL environment variables, data migration cautions, and two-device testing steps. Both devices must access the same deployed website; separate local Flask servers do not share SQLite data.\n

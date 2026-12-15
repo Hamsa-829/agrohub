@@ -1,0 +1,67 @@
+AGROHUB — CROSS-DEVICE DATABASE SETUP
+=====================================
+
+WHAT THIS UPDATE DOES
+---------------------
+- Keeps the existing Flask, Flask-Login, SQLAlchemy, SQLite development setup.
+- Reads DATABASE_URL from the environment, so a hosted PostgreSQL database can be used.
+- Accepts both postgresql:// and legacy postgres:// database URLs.
+- Reads a stable SECRET_KEY from the environment for consistent login sessions.
+- Enables database connection health checks and secure-cookie options.
+- Does not change templates, CSS, JavaScript, dashboards, routes, or crop-listing queries.
+
+IMPORTANT: THIS DOES NOT HOST THE WEBSITE BY ITSELF
+---------------------------------------------------
+For Laptop A and Laptop B to share accounts and crop listings, BOTH laptops must
+open the SAME deployed AgroHub website, and that website must connect to ONE
+shared PostgreSQL database. Running python app.py separately on each laptop
+with the default SQLite database creates separate local databases.
+
+LOCAL DEVELOPMENT (PowerShell)
+------------------------------
+1. Open PowerShell in the extracted AgroHub_Final_Project folder.
+2. Activate your existing virtual environment if you have one:
+      .\.venv\Scripts\Activate.ps1
+3. Install/update packages:
+      python -m pip install -r requirements.txt
+4. Run locally with SQLite (for development only):
+      python app.py
+
+Do NOT type DATABASE_URL or "sqlite:///agrohub.db" as a standalone PowerShell
+command. They are application configuration values, not terminal commands.
+
+HOSTED / CROSS-DEVICE DEPLOYMENT
+--------------------------------
+1. Create one managed PostgreSQL database with your hosting provider.
+2. Deploy this project once to a Python/Flask-capable hosting provider.
+3. In the hosting provider's environment-variable settings, set:
+      DATABASE_URL = postgresql://... (the provider's actual connection URL)
+      SECRET_KEY = a long, random, private value
+      COOKIE_SECURE = true
+4. Install packages from requirements.txt during deployment.
+5. Ensure the hosting platform starts the existing Flask app using its supported
+   production WSGI command. Do not expose Flask's development server publicly.
+6. Open the SAME HTTPS website URL on both laptops.
+
+DATA MIGRATION WARNING
+---------------------
+Changing DATABASE_URL to PostgreSQL does not automatically copy existing users,
+crops, bookings, or other records from the local SQLite database. Back up the
+current instance database first. Plan and verify a one-time data migration before
+pointing production users at the new database. Do not delete or overwrite the
+existing SQLite database.
+
+IMAGE UPLOADS
+-------------
+Uploaded crop/waste images are currently stored under the app's local static
+folder. For a single persistent app instance this can work if the host provides
+persistent disk storage. If the hosting platform uses temporary storage or runs
+multiple app instances, configure persistent/shared object storage separately.
+
+TESTING
+-------
+After deployment, test registration and login on Laptop A, then log in to the
+same HTTPS URL on Laptop B. Create a crop listing on Laptop A and refresh the
+marketplace on Laptop B. Also verify existing bookings, dashboards, waste
+features, and uploaded images. Do not claim cross-device testing passed until
+these checks have been performed on two real devices.
